@@ -6,10 +6,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
-:root{--bg:#fff9ec;--bg2:#ffe9a8;--panel:#ffffff;--fg:#0b0b14;--dim:#3d3d52;--line:#0b0b1450;--accent:#2230ff;--accent-ink:#ffffff;--accent2:#d6280f;--focus:#2230ff;--radius:18px;--font-display:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;--font-body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--gx:max(clamp(16px,4vw,56px),env(safe-area-inset-left,0px));--gxr:max(clamp(16px,4vw,56px),env(safe-area-inset-right,0px));color-scheme:light}
-@media (prefers-color-scheme: dark){:root:not([data-theme]){--bg:#0b0b14;--bg2:#17172b;--panel:#1c1c36;--fg:#fff9ec;--dim:#d0cde6;--line:#fff9ec40;--accent:#ffd60a;--accent-ink:#0b0b14;--accent2:#ff6a4d;--focus:#ffd60a;color-scheme:dark}}
-:root[data-theme="light"]{--bg:#fff9ec;--bg2:#ffe9a8;--panel:#ffffff;--fg:#0b0b14;--dim:#3d3d52;--line:#0b0b1450;--accent:#2230ff;--accent-ink:#ffffff;--accent2:#d6280f;--focus:#2230ff;color-scheme:light}
-:root[data-theme="dark"]{--bg:#0b0b14;--bg2:#17172b;--panel:#1c1c36;--fg:#fff9ec;--dim:#d0cde6;--line:#fff9ec40;--accent:#ffd60a;--accent-ink:#0b0b14;--accent2:#ff6a4d;--focus:#ffd60a;color-scheme:dark}
+:root{--bg:#ffffff;--bg2:#f3f4f6;--panel:#ffffff;--fg:#222222;--dim:#666666;--line:#dde1e6;--accent:#1f4e79;--accent-ink:#ffffff;--accent2:#1f4e79;--focus:#1f4e79;--radius:8px;--font-display:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;--font-body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--gx:max(clamp(16px,4vw,56px),env(safe-area-inset-left,0px));--gxr:max(clamp(16px,4vw,56px),env(safe-area-inset-right,0px));color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme]){--bg:#15181c;--bg2:#1d2228;--panel:#1d2228;--fg:#e8eaed;--dim:#a3abb5;--line:#ffffff26;--accent:#7aaedf;--accent-ink:#0e1a28;--accent2:#2d5f94;--focus:#7aaedf;color-scheme:dark}}
+:root[data-theme="light"]{--bg:#ffffff;--bg2:#f3f4f6;--panel:#ffffff;--fg:#222222;--dim:#666666;--line:#dde1e6;--accent:#1f4e79;--accent-ink:#ffffff;--accent2:#1f4e79;--focus:#1f4e79;color-scheme:light}
+:root[data-theme="dark"]{--bg:#15181c;--bg2:#1d2228;--panel:#1d2228;--fg:#e8eaed;--dim:#a3abb5;--line:#ffffff26;--accent:#7aaedf;--accent-ink:#0e1a28;--accent2:#2d5f94;--focus:#7aaedf;color-scheme:dark}
 /* ===== shared parts: every direction styles these through its own tokens ===== */
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 *{box-sizing:border-box}
@@ -390,9 +390,85 @@ section{padding-block:clamp(56px,8vw,104px) 0}
 .contact{background:var(--accent2);color:#fff;border-top:3px solid var(--fg)}
 .contact .btn.pri{background:var(--fg);color:var(--bg)}
 .contact .copy-btn{color:#fff}
-.tool-ic{background:#0b0b14}
+.tool-ic{background:#0a1a33}
 
 @media (max-width:480px){.nav .btn{padding:0 14px;min-height:38px;font-size:15px}.nav{gap:10px}}
+/* corporate blue fixes */
+.who,.detail h3,.tgroups h4{color:var(--accent)}
+.contact{color:#fff}
+.btn.ghost:hover{background:var(--bg2)}
+/* channels and writing */
+.ch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ch{background:var(--panel);border:3px solid var(--fg);border-radius:var(--radius);box-shadow:6px 6px 0 var(--accent2);padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:6px}
+.ch h3{font-size:clamp(26px,2.8vw,36px)}
+.ch .role{margin:0 0 12px;color:var(--dim);font-size:15px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 15px;border:2px solid var(--fg);border-radius:99px;font-weight:700;font-size:14.5px;text-decoration:none;color:var(--fg);background:transparent;transition:background .2s,color .2s,transform .2s}
+.pill:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);transform:translateY(-2px)}
+.pill::after{content:"\2197";font-size:12px;opacity:.7}
+.wr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.wr{display:flex;flex-direction:column;gap:8px;text-align:left;text-decoration:none;color:var(--fg);background:var(--panel);border:3px solid var(--fg);border-radius:var(--radius);box-shadow:6px 6px 0 var(--fg);padding:clamp(18px,2.2vw,26px);min-height:220px;transition:transform .25s,box-shadow .25s}
+.wr:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--accent)}
+.wr small{font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.wr b{font-family:var(--font-display);font-weight:800;font-size:clamp(22px,2.1vw,28px);line-height:1.05;letter-spacing:-.025em}
+.wr p{margin:0;color:var(--dim);font-size:15px;flex:1}
+.wr em{font-style:normal;font-weight:700;margin-top:6px}
+.wr em::after{content:" \2192"}
+@media (max-width:980px){.wr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.ch-grid,.wr-grid{grid-template-columns:1fr}.wr{min-height:0}}
+.em-modal{position:fixed;inset:0;z-index:300;background:#020a18e6;display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.em-modal[hidden]{display:none}
+.em{position:relative;width:min(720px,100%);max-height:100%;overflow:auto;background:#fff;color:#14213a;border-radius:14px;box-shadow:0 30px 80px #0008;font:400 15.5px/1.6 var(--font-body)}
+.em-bar{display:flex;align-items:center;gap:8px;padding:12px 18px;background:#e9eef6;border-bottom:1px solid #cdd7e6;font-size:13px;color:#4a5b78}
+.em-bar i{width:10px;height:10px;border-radius:50%;background:#b9c6da}
+.em-meta{padding:20px 28px 4px}
+.em-meta h3{margin:0 0 10px;font:800 21px/1.25 var(--font-display);text-transform:none;letter-spacing:-.02em;color:#0a1a33}
+.em-meta p{margin:0;font-size:13.5px;color:#5a6b86}
+.em-body{padding:8px 28px 26px}
+.em-body p{margin:12px 0}
+.em-body ul{margin:10px 0;padding-left:20px}
+.em-body li{margin:6px 0}
+.em-card{margin:16px 0;padding:14px 18px;border-left:4px solid #0b57d0;background:#eef4fd;border-radius:0 8px 8px 0}
+.em-card div{display:flex;gap:10px;flex-wrap:wrap}.em-card b{min-width:7.5em}
+.em-btn{display:inline-block;margin:6px 0 4px;padding:12px 22px;border-radius:99px;background:#0b57d0;color:#fff;font-weight:700;text-decoration:none}
+.em-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px;font-size:14px}
+.em-links a{color:#0b57d0}
+.em-x{position:absolute;right:10px;top:7px;width:34px;height:34px;border-radius:50%;font-size:17px;color:#4a5b78;display:grid;place-items:center}
+.em-x:hover{background:#cdd7e6}
+/* plain corporate overrides */
+body{font-weight:400}
+h1,h2,h3,.brand,.tab b,.wr b,.ch h3,.pz-more{font-weight:500;letter-spacing:-.015em}
+.brand{background:none;color:var(--accent);transform:none;padding:0;font-size:22px;border-radius:0}
+.slides,.slides{transform:none;box-shadow:none;border:1px solid var(--line);border-radius:6px}
+@media (max-width:900px){.slides{box-shadow:none}}
+.who{font-weight:600;letter-spacing:.14em;font-size:13px}
+.lead h1{font-weight:500}
+.btn{border-radius:4px;font-weight:600}
+.btn.pri:hover{transform:none;opacity:.92}
+.sh h2::after{height:2px;width:2.4em;border-radius:0;background:var(--accent);margin-top:12px}
+.tab{border:1px solid var(--line);box-shadow:none;border-left:4px solid transparent}
+.tab[aria-selected="true"]{background:var(--bg2);color:var(--fg);border-color:var(--line);border-left-color:var(--accent);box-shadow:none}
+.tab[aria-selected="true"] span{color:var(--dim)}
+.detail h3{font-weight:600}
+.stage .cmp{box-shadow:none;border:1px solid var(--line)}
+.vgrid .vt{border:0;box-shadow:none}
+.pz{border:1px solid var(--line);border-radius:6px;transform:none!important}
+.pz:hover{transform:translateY(-3px)!important}
+.pz-more{border:1px dashed var(--line)}
+.shot,.bar{border:1px solid var(--line)}
+.fz{border:0;box-shadow:none}
+.ch,.wr{border:1px solid var(--line);box-shadow:none}
+.wr:hover{transform:none;border-color:var(--accent);box-shadow:none}
+.pill{border:1px solid var(--line);font-weight:500;border-radius:4px}
+.pill:hover{transform:none}
+.clients{background:var(--bg2);color:var(--fg);border-block:1px solid var(--line)}
+.clients>span.lbl{color:var(--dim);font-weight:500}
+.contact{background:var(--accent2);color:#fff;border-top:0}
+.contact .btn.pri{background:#fff;color:#1f4e79}
+.tool-ic{background:#374151}
+.tgroups h4,.detail h3{color:var(--accent)}
+
+
 </style>
 
 <header class="hero" id="top">
@@ -400,7 +476,7 @@ section{padding-block:clamp(56px,8vw,104px) 0}
   <div class="shade"></div>
   <nav class="nav" aria-label="Main">
     <a class="brand" href="#top">Portfolio</a>
-    <ul><li><a href="#results">Results</a></li><li><a href="#watch">Watch</a></li><li><a href="#design">Design</a></li><li><a href="#workflow">Workflow</a></li></ul>
+    <ul><li><a href="#results">Results</a></li><li><a href="#watch">Watch</a></li><li><a href="#design">Design</a></li><li><a href="#channels">Channels</a></li><li><a href="#writing">Writing</a></li><li><a href="#workflow">Workflow</a></li></ul>
     <span id="themeSlot"></span>
     <a class="btn pri" href="#contact">Contact</a>
   </nav>
@@ -438,6 +514,17 @@ section{padding-block:clamp(56px,8vw,104px) 0}
 <section id="design" class="wrap">
   <div class="sh"><h2>Design</h2><p>Posters and carousels for Change A Life Initiative, with copy, captions and community management.</p></div>
   <div class="pgrid" id="pgrid"></div>
+</section>
+
+
+<section id="channels" class="wrap">
+  <div class="sh"><h2>Channels</h2><p>Social pages and podcasts I have produced and managed. Open any page to see the copy in context.</p></div>
+  <div class="ch-grid" id="chgrid"></div>
+</section>
+
+<section id="writing" class="wrap">
+  <div class="sh"><h2>Writing</h2><p>Articles, LinkedIn communications, email campaigns and strategy documents.</p></div>
+  <div class="wr-grid" id="wrgrid"></div>
 </section>
 
 <section id="workflow" class="wrap">
@@ -802,7 +889,7 @@ $('#vgrid').innerHTML=NK.videos.map(NK.videoTile).join('');NK.bindThumbs($('#vgr
 $('#pgrid').innerHTML=NK.posters.map(function(p,i){return NK.posterTile(i)}).join('')+'<a class="pz-more" href="'+NK.contact.calendar+'" target="_blank" rel="noopener">Content calendar</a>';NK.bindPosters($('#pgrid'));
 
 var wl=$('#wlist');
-wl.innerHTML=NK.shots.map(function(s,i){return '<button class="wb" type="button" role="tab" data-i="'+i+'" aria-label="'+NK.esc(s.n)+'" aria-selected="'+(i===0)+'">'+NK.tool(s)+'<span>'+NK.esc(s.n)+'</span></button>'}).join('');
+wl.innerHTML=NK.shots.map(function(s,i){return '<button class="wb" type="button" role="tab" data-i="'+i+'" aria-label="'+NK.esc(s.n)+'" aria-selected="'+(i===0)+'">'+NK.tool({n:s.n,svg:s.icon,t:s.t,c:s.c})+'<span>'+NK.esc(s.n)+'</span></button>'}).join('');
 var wi=0;
 function showShot(i){
   wi=i;var s=NK.shots[i];
@@ -823,5 +910,44 @@ $('#crows').innerHTML=NK.copyRow(NK.contact.email)+NK.copyRow(NK.contact.phone);
 NK.copyBind();
 })();
 </script>
+
+<script>
+(function(){
+var $=function(s,r){return(r||document).querySelector(s)};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var CH=[
+ {n:'DevCom Africa',r:'Podcast and webinar series. Co-producer, director and production consultant.',l:[['Web','https://www.devcom.africa'],['YouTube','https://www.youtube.com/@PodcastDevComAfrica'],['Spotify','https://open.spotify.com/show/4eBMiLaISL1BKSVjmPGcGr'],['Instagram','https://www.instagram.com/devcomafrica/'],['LinkedIn','https://www.linkedin.com/company/devcom-africa/'],['X','https://x.com/DevComAfrica'],['TikTok','https://www.tiktok.com/@devcom.africa'],['Facebook','https://www.facebook.com/profile.php?id=61571824048515']]},
+ {n:'Her Memoir',r:'Podcast. Co-producer, director and production consultant.',l:[['YouTube','https://www.youtube.com/@ItsHerMemoir'],['Spotify','https://open.spotify.com/show/2tITX5OusR758RKPhZ7oC4'],['Instagram','https://www.instagram.com/hermemoir_ke/'],['LinkedIn','https://www.linkedin.com/company/her-memoir/'],['TikTok','https://www.tiktok.com/@hermemoir_ke'],['Facebook','https://www.facebook.com/share/188i2iJ5zG/']]},
+ {n:'Frequency Z',r:'Podcast. Co-producer, director and production consultant.',l:[['YouTube','https://www.youtube.com/@frequencyzee'],['Instagram','https://www.instagram.com/frequencyz_/'],['TikTok','https://www.tiktok.com/@frequency_zee'],['X','https://x.com/FrequencyZee'],['Facebook','https://www.facebook.com/share/1HapjM7fVp/']]},
+ {n:'Change A Life Initiative',r:'Graphic designer, social media manager and copywriter. Creative direction, captions, posting and community management.',l:[['Instagram','https://www.instagram.com/change_alife_/'],['LinkedIn','https://www.linkedin.com/company/change-a-life-initiative/'],['X','https://x.com/Change_Alife'],['Facebook','https://www.facebook.com/profile.php?id=61571784300577']]}
+];
+$('#chgrid').innerHTML=CH.map(function(c){return '<article class="ch"><h3>'+esc(c.n)+'</h3><p class="role">'+esc(c.r)+'</p><div class="pills">'+c.l.map(function(x){return '<a class="pill" href="'+x[1]+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>'}).join('')+'</div></article>'}).join('');
+var EM=[{
+ id:'devcom2',kick:'Email campaign',title:'DevCom Africa webinar invitation',desc:'Invitation to the second pan-African webinar, sent to participants of the first.',
+ subject:'Invitation to DevCom Africa’s 2nd Webinar | Who Tells Africa’s Story and Who Benefits From It?',
+ html:'<p>Dear Pan-African Colleague,</p><p>Thank you once again for participating in DevCom Africa’s inaugural webinar, <i>Development and Communication: Africa’s Most Overlooked Development Infrastructure</i>. Your engagement contributed meaningfully to an important continental conversation on the relationship between development and communication.</p><p>On Africa Day, 25 May 2026 at 2:00 PM EAT, DevCom Africa will host its second pan-African webinar:</p><p><b>Webinar Topic: Who Tells Africa’s Story and Who Benefits From It?</b></p><p>Over 75 minutes, discussions will examine:</p><ul><li>Why crisis-driven narratives continue to shape global perceptions of Africa, and the structures that sustain them</li><li>Whether digital platforms have expanded African storytelling opportunities or reinforced new forms of gatekeeping</li><li>How African institutions, communicators, and change makers can strengthen narrative agency across media and development spaces</li></ul><div class="em-card"><div><b>Date</b><span>25 May 2026</span></div><div><b>Time</b><span>2:00 PM EAT (GMT+3)</span></div><div><b>Duration</b><span>75 minutes</span></div></div><a class="em-btn" href="https://riverside.com/webinar/registration/eyJldmVudElkIjoiNmEwNmViYjRjNWYzOGZiMDllOGNhN2M3Iiwic2x1ZyI6ImRldmNvbS1wb2RjYXN0cy1zdHVkaW8ifQ==" target="_blank" rel="noopener">Register for the webinar</a><p>As conversations around Africa’s development continue to evolve globally, the question of narrative ownership remains increasingly important.</p><p>We look forward to your participation.</p><p>You can keep engaging with us on our digital platforms.</p><div class="em-links"><a href="https://www.devcom.africa" target="_blank" rel="noopener">Web</a><a href="https://www.youtube.com/@PodcastDevComAfrica" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/show/4eBMiLaISL1BKSVjmPGcGr" target="_blank" rel="noopener">Spotify</a><a href="https://www.instagram.com/devcomafrica/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/1Drci8gCSh/" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/company/devcom-africa/" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/devcomafrica" target="_blank" rel="noopener">X</a><a href="https://www.tiktok.com/@devcom.africa" target="_blank" rel="noopener">TikTok</a></div>'
+}];
+var WR=[
+ {k:'Article · NALSA Kenya',t:'The First Ladies’ Offices at the centre of women and community empowerment',d:'Published on the NALSA Kenya website.',u:'https://nalsa.co.ke/the-first-ladies-offices-at-the-centre-of-women-and-community-empowerment/',a:'Read the article'},
+ {k:'Article · NALSA Kenya',t:'Transforming lives in Taveta Constituency',d:'Published on the NALSA Kenya website.',u:'https://nalsa.co.ke/transforming-lives-in-taveta-constituecy/',a:'Read the article'},
+ {k:'LinkedIn · NALSA Kenya',t:'FLAIR Summit 2026 communications',d:'Supported the writing and publication of the LinkedIn communications covering the summit.',u:'https://www.linkedin.com/posts/n-a-l-s-a-kenya_nalsakenya-flairsummit2026-activity-7513307944952766464-_iM-',a:'See the post'},
+ {k:EM[0].kick,t:EM[0].title,d:EM[0].desc,em:0,a:'Read the email'},
+ {k:'Strategy and pitch',t:'Pitch decks and presentations',d:'Strategy documents and presentations in one folder.',u:'https://drive.google.com/drive/folders/1yLIrf1ttapQcghARbBOvYEI09M0D8mQx?usp=drive_link',a:'Open the folder'}
+];
+$('#wrgrid').innerHTML=WR.map(function(w){var inner='<small>'+esc(w.k)+'</small><b>'+esc(w.t)+'</b><p>'+esc(w.d)+'</p><em>'+esc(w.a)+'</em>';
+ return w.u?'<a class="wr" href="'+w.u+'" target="_blank" rel="noopener">'+inner+'</a>':'<button class="wr" type="button" data-em="'+w.em+'">'+inner+'</button>'}).join('');
+var m=null,last=null;
+function openEm(i){var e=EM[i];last=document.activeElement;
+ if(!m){m=document.createElement('div');m.className='em-modal';m.hidden=true;m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Email');document.body.appendChild(m);
+  m.addEventListener('click',function(ev){if(ev.target===m||ev.target.closest('.em-x'))closeEm()});
+  document.addEventListener('keydown',function(ev){if(!m.hidden&&ev.key==='Escape')closeEm()})}
+ m.innerHTML='<div class="em"><button class="em-x" type="button" aria-label="Close">&#10005;</button><div class="em-bar"><i></i><i></i><i></i><span>Email campaign</span></div><div class="em-meta"><h3>'+esc(e.subject)+'</h3><p>DevCom Africa</p></div><div class="em-body">'+e.html+'</div></div>';
+ m.hidden=false;document.body.style.overflow='hidden';$('.em-x',m).focus()}
+function closeEm(){m.hidden=true;m.innerHTML='';document.body.style.overflow='';if(last&&last.focus)last.focus()}
+$('#wrgrid').addEventListener('click',function(e){var b=e.target.closest('[data-em]');if(b)openEm(+b.dataset.em)});
+})();
+</script>
+
+
 
 </body></html>
